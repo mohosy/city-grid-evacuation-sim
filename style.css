@@ -1,0 +1,111 @@
+:root {
+  --bg: #070e15;
+  --panel: #121c2a;
+  --line: #2e4259;
+  --text: #eaf2ff;
+  --muted: #abc1da;
+  --accent: #80f0bd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Cabinet Grotesk", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 12% 0%, #263a54, #070c13 42%), linear-gradient(180deg, #0b1320, #070b12);
+}
+
+.shell {
+  min-height: 100vh;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1rem;
+}
+
+.panel,
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.72rem;
+}
+
+h1 { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.86rem); }
+p { margin: 0; color: var(--muted); }
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+input,
+button {
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0c1521;
+  color: var(--text);
+  padding: 0.55rem;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.54rem;
+}
+
+.value {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0a1420;
+  padding: 0.74rem;
+  line-height: 1.42;
+  font-size: 0.88rem;
+}
+
+.legend h2 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+}
+.person { background: #79f0c7; }
+.exit { background: #7dd3ff; }
+.block { background: #303846; }
+.hazard { background: #ff7b79; }
+
+.stage { overflow: hidden; }
+canvas {
+  width: 100%;
+  height: min(88vh, 900px);
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .shell { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: 1fr; }
+  canvas { height: 60vh; }
+}
